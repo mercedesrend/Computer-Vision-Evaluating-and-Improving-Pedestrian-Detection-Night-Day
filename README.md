@@ -8,6 +8,10 @@ Lighting augmentation raised **nighttime recall from 38.20% to 40.77%**. The gai
 
 ## Held-out results
 
+![Held-out day and night AP50 for pretrained, standard fine-tuned, and lighting-augmented YOLOv8n](results/figure_1_ap50.png)
+
+*Each panel shows AP50 on 1,500 held-out images. Error bars show 95% image-bootstrap confidence intervals.*
+
 | Condition | YOLOv8n setting | AP50 | AP50–95 | Precision | Recall |
 | --- | --- | ---: | ---: | ---: | ---: |
 | Day | COCO pretrained | 40.40% | 19.62% | 60.50% | 37.35% |
@@ -18,6 +22,21 @@ Lighting augmentation raised **nighttime recall from 38.20% to 40.77%**. The gai
 | Night | Lighting augmentation | 45.63% | 20.66% | 64.23% | 40.77% |
 
 Nighttime AP50 increased by 0.44 percentage points (95% CI −1.12 to +1.96). The confidence intervals reflect variation across held-out images for a single training seed. The study used no prespecified margin for declaring daytime performance preserved.
+
+### Detection examples
+
+![Daytime and nighttime frames with ground-truth pedestrians, missed pedestrians, and false detections](results/figure_2_error_examples.png)
+
+*Green marks ground truth, red marks missed pedestrians, and purple marks false detections. In the daytime example, lighting augmentation resolved the standard model’s miss. Both models still missed the pedestrian in the nighttime example.*
+
+| Condition | Missed pedestrians, standard → lighting | False detections, standard → lighting |
+| --- | ---: | ---: |
+| Day | 1,326 → 1,286 | 554 → 661 |
+| Night | 626 → 600 | 196 → 230 |
+
+[Held-out metrics and confidence intervals](results/heldout_metrics.csv) · [Paired augmentation differences](results/paired_augmentation_deltas.csv) · [Error counts](results/heldout_error_counts.csv)
+
+### Development benchmark
 
 On the separate development benchmark, pretrained YOLOv8n and Faster R-CNN achieved 30.91% and 30.94% nighttime AP50, respectively. On a Tesla T4 with 640 × 640 inputs and a batch size of eight, they averaged 8.65 and 62.54 ms per image.
 

@@ -1,0 +1,7 @@
+condition,model,missed_pedestrians,false_detections
+daytime,pretrained,1503,585
+daytime,standard,1326,554
+daytime,lighting,1286,661
+night,pretrained,722,290
+night,standard,626,196
+night,lighting,600,230
